@@ -13,7 +13,7 @@
  */
 package com.ludwici.weaponmastery;
 
-import com.hypixel.hytale.server.core.HytaleServer;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.hypixel.hytale.server.core.universe.Universe;
 
 import java.io.IOException;
@@ -42,10 +42,11 @@ public class HStats {
     /**
      * Initializes HStats for your mod.
      *
+     * @param taskRegistry The owning plugin task registry.
      * @param modUUID    The unique UUID of your mod. You can find this by creating an account on hstats.dev and registering your mod.
      * @param modVersion The current version of your mod. This is determined by you.
      */
-    public HStats(String modUUID, String modVersion) {
+    public HStats(TaskRegistry taskRegistry, String modUUID, String modVersion) {
         this.modUUID = modUUID;
         this.modVersion = modVersion;
 
@@ -56,13 +57,15 @@ public class HStats {
             return; // Metrics disabled by server owner
         }
 
-        logMetrics();
-        addModToServer();
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
+        taskRegistry.schedule(() -> {
+            logMetrics();
+            addModToServer();
+        }, 0, TimeUnit.SECONDS);
+        taskRegistry.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
     }
 
-    public HStats(String modUUID) {
-        this(modUUID, "Unknown");
+    public HStats(TaskRegistry taskRegistry, String modUUID) {
+        this(taskRegistry, modUUID, "Unknown");
     }
 
     private void logMetrics() {

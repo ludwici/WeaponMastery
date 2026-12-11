@@ -38,7 +38,6 @@ public class WeaponMastery extends JavaPlugin {
     @Override
     protected void setup() {
         super.setup();
-        new HStats("a6f7662a-bc45-4c48-9dc8-a1fc78149689", "1.7.1");
         if (!Files.exists(getDataDirectory())) {
             config.save().thenRun(() -> getLogger().atInfo().log("WeaponMastery saved default config"));
         }
@@ -58,6 +57,12 @@ public class WeaponMastery extends JavaPlugin {
         }
 
         getEntityStoreRegistry().registerSystem(new ApplyDamageSystem(handlePerDamage));
+    }
+
+    @Override
+    protected void start() {
+        super.start();
+        new HStats(getTaskRegistry(), "a6f7662a-bc45-4c48-9dc8-a1fc78149689", "1.7.2");
     }
 
     public ComponentType<EntityStore, MasteryComponent> getMasteryComponent() {

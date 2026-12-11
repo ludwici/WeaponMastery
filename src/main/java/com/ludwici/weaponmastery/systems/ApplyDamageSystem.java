@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.ludwici.weaponmastery.components.MasteryComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
@@ -43,7 +43,7 @@ public class ApplyDamageSystem extends DamageSystems.ApplyDamage {
         }
 
         var targetRef = archetypeChunk.getReferenceTo(index);
-        NPCEntity npcComponent = commandBuffer.getComponent(targetRef, NPCEntity.getComponentType());
+        NPCComponent npcComponent = commandBuffer.getComponent(targetRef, NPCComponent.getComponentType());
         if (npcComponent == null) {
             return;
         }

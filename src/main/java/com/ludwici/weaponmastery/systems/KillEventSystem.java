@@ -9,7 +9,7 @@ import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.entity.damage.*;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
@@ -44,7 +44,7 @@ public class KillEventSystem extends DeathSystems.OnDeathSystem {
             return;
         }
 
-        NPCEntity npcComponent = commandBuffer.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npcComponent = commandBuffer.getComponent(ref, NPCComponent.getComponentType());
         if (npcComponent == null) {
             return;
         }
